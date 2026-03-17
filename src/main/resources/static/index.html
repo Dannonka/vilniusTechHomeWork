@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Comment Form</h2>
+
+<input id="text" placeholder="Enter comment">
+<input id="rating" type="number" placeholder="1-10">
+
+<button onclick="send()">Submit</button>
+
+<p id="result"></p>
+
+<script>
+function send() {
+    const text = document.getElementById("text").value;
+    const rating = document.getElementById("rating").value;
+
+    fetch(`/comments?text=${text}&rating=${rating}`, {
+        method: "POST"
+    })
+    .then(res => res.text())
+    .then(data => document.getElementById("result").innerText = data);
+}
+</script>
+
+</body>
+</html>
